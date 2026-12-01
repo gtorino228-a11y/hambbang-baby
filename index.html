@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>임신·출산 체크리스트</title>
+<title>햄빵베이비 체크리스트</title>
 <meta name="theme-color" content="#F8CDCF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="체크리스트">
+<meta name="apple-mobile-web-app-title" content="햄빵베이비">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
 <script>window.API_URL = 'https://script.google.com/macros/s/AKfycbx7QQIAxaj6KSh85poASJyZcxs6m2OC2HdSg00zDFevoMmhuTQ07v8NNqlala8wo_r4Qg/exec';</script>
@@ -653,7 +653,7 @@ function start() {
 /* 비밀번호 화면 (기기마다 처음 한 번) */
 function showLogin(msg) {
   S.data = null;
-  document.getElementById('app').innerHTML = '<div class="login"><h1>임신 준비 체크리스트</h1><p>비밀번호를 입력해 주세요.</p>' +
+  document.getElementById('app').innerHTML = '<div class="login"><h1>햄빵베이비 체크리스트</h1><p>비밀번호를 입력해 주세요.</p>' +
     '<input id="pw" type="password" inputmode="numeric" autocomplete="current-password" maxlength="20">' +
     '<button id="pwBtn">확인</button><div class="msg" id="pwMsg">' + esc(msg || '') + '</div></div>';
   var input = document.getElementById('pw'), btn = document.getElementById('pwBtn');
