@@ -193,6 +193,8 @@ function countDone(p, st) {
 /* 서버 호출 (Apps Script 밖에서 열면 미리보기용 가짜 서버 사용) */
 /* 구글 쪽 요청이 가끔 응답 없이 끝나는 경우가 있어, 일정 시간 응답이 없거나 실패하면 다시 시도 */
 var CALL_TIMEOUT = { saveRequest: 15000, deleteRequest: 15000, login: 10000, getData: 8000, getStates: 8000, setChecked: 12000, refreshNow: 90000, applyManual: 60000 };
+// GitHub 화면은 응답이 한 단계 더 거쳐 오고, 배포 직후 첫 응답이 늦을 수 있어 더 기다림
+if (window.API_URL) CALL_TIMEOUT = { saveRequest: 25000, deleteRequest: 25000, login: 25000, getData: 25000, getStates: 20000, setChecked: 20000, setDueDate: 20000, refreshNow: 120000, applyManual: 90000 };
 function callOnce(fn, args) {
   return new Promise(function (resolve, reject) {
     var done = false;
