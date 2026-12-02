@@ -148,13 +148,15 @@
     padding: 4px 8px !important; min-height: 0 !important; margin: 6px 4px; width: calc(100% - 8px) !important; cursor: pointer; }
   .st-wait { background: #E6EAE8 !important; color: #5d6664 !important; }
   .st-doing { background: #07C7F2 !important; color: #fff !important; }
+  .st-ok { background: #6FAF8E !important; color: #fff !important; }
   .st-done { background: #048ABF !important; color: #fff !important; }
   .st-rej { background: #E69897 !important; color: #fff !important; }
   tr.r-doing td { background: #E3F6FC; }
+  tr.r-ok td { background: #E5F2EA; }
   tr.r-done td { background: #E1ECEF; }
   tr.r-rej td { background: #FBE3E4; }
   tr.r-done td.strike input { text-decoration: line-through; color: #7d8b8f; }
-  tr.r-doing td.reason, tr.r-done td.reason, tr.r-rej td.reason { background: #FFF6EE; }
+  tr.r-doing td.reason, tr.r-ok td.reason, tr.r-done td.reason, tr.r-rej td.reason { background: #FFF6EE; }
   .del { border: 0; background: none; color: #D9A3A4; font-size: 15px; width: 100%; min-height: 36px; cursor: pointer; font-family: inherit; }
   .del.armed { color: #fff; background: var(--warn); font-size: 12px; }
   .req-actions { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
@@ -252,7 +254,7 @@ var REFRESH_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" st
 var LINK_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4v4"/><path d="M13 3L7.5 8.5"/><path d="M11 9.5V13H3V5h3.5"/></svg>';
 var CHECK_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 
-var REQ_ST = [['접수 전', 'wait'], ['처리 중', 'doing'], ['구입 완료', 'done'], ['반려', 'rej']];
+var REQ_ST = [['접수 전', 'wait'], ['처리 중', 'doing'], ['승인', 'ok'], ['구입 완료', 'done'], ['반려', 'rej']];
 function stCls(s) { for (var i = 0; i < REQ_ST.length; i++) if (REQ_ST[i][0] === s) return REQ_ST[i][1]; return 'wait'; }
 function reqTotal(r) { return (Number(r.price) || 0) * (Number(r.qty) || 0) + (Number(r.ship) || 0); }
 function won(n) { n = Number(n) || 0; return n ? '₩' + n.toLocaleString('ko-KR') : ''; }
@@ -499,11 +501,11 @@ function ptabsHtml() {
 
 function renderReq(P) {
   var rows = (S.data && S.data.requests) || [];
-  var cnt = { '접수 전': 0, '처리 중': 0, '구입 완료': 0, '반려': 0 };
+  var cnt = { '접수 전': 0, '처리 중': 0, '승인': 0, '구입 완료': 0, '반려': 0 };
   rows.forEach(function (r) { cnt[r.status] = (cnt[r.status] || 0) + 1; });
   var h = ptabsHtml() + '<header class="top"><h1>' + esc(P.title || P.label) + '</h1>' +
     '<div class="meta">칸을 눌러 바로 입력합니다. 입력한 내용은 자동으로 저장되고, 다른 기기에도 반영됩니다.</div></header>' +
-    '<div class="req-sum">접수 전 ' + cnt['접수 전'] + ' · 처리 중 ' + cnt['처리 중'] + ' · 구입 완료 ' + cnt['구입 완료'] + ' · 반려 ' + cnt['반려'] + '</div>' +
+    '<div class="req-sum">접수 전 ' + cnt['접수 전'] + ' · 처리 중 ' + cnt['처리 중'] + ' · 승인 ' + cnt['승인'] + ' · 구입 완료 ' + cnt['구입 완료'] + ' · 반려 ' + cnt['반려'] + '</div>' +
     '<div class="req-wrap"><table class="req" id="reqTable"><colgroup>' +
     '<col class="c-item" style="width:150px"><col style="width:150px"><col style="width:120px"><col style="width:95px"><col style="width:56px"><col style="width:85px"><col style="width:100px"><col style="width:96px"><col style="width:190px"><col style="width:40px">' +
     '</colgroup><thead><tr><th class="col-item">품목</th><th>링크</th><th>옵션</th><th>단가</th><th>개수</th><th>배송비</th><th>총액</th><th>구분</th><th>반려 사유</th><th></th></tr></thead><tbody>';
@@ -555,10 +557,10 @@ function updReqDecor(tr, o) {
     if (a) { if (href) a.href = href; else a.remove(); }
   }
   var rows = (S.data && S.data.requests) || [];
-  var cnt = { '접수 전': 0, '처리 중': 0, '구입 완료': 0, '반려': 0 };
+  var cnt = { '접수 전': 0, '처리 중': 0, '승인': 0, '구입 완료': 0, '반려': 0 };
   rows.forEach(function (r) { cnt[r.status] = (cnt[r.status] || 0) + 1; });
   var sum = document.querySelector('.req-sum');
-  if (sum) sum.textContent = '접수 전 ' + cnt['접수 전'] + ' · 처리 중 ' + cnt['처리 중'] + ' · 구입 완료 ' + cnt['구입 완료'] + ' · 반려 ' + cnt['반려'];
+  if (sum) sum.textContent = '접수 전 ' + cnt['접수 전'] + ' · 처리 중 ' + cnt['처리 중'] + ' · 승인 ' + cnt['승인'] + ' · 구입 완료 ' + cnt['구입 완료'] + ' · 반려 ' + cnt['반려'];
   var pc = document.querySelector('.ptabs button[data-p="' + (curPage() || {}).key + '"] .pc');
   if (pc) pc.textContent = rows.length + '건';
 }
